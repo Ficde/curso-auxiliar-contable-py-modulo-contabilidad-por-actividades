@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Contabilidad por actividades</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos fundamentales de contabilidad por actividades y su estructura sectorial.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Aplicación reflexiva de la contabilidad por actividades y evaluación de decisiones sectoriales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Aplicación práctica de situaciones reales en distintos sectores económicos y su impacto contable.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercitación aplicada para consolidar clasificación, análisis y registro contable sectorial.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis:[
+                {
+                    type: 'text',
+                    badge: 'Fundamentos de la contabilidad por actividades',
+                    title: 'Concepto central',
+                    instruction: 'Explica brevemente qué implica la contabilidad por actividades dentro de una organización.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['organiz', 'registr', 'actividad', 'sector', 'economic', 'reflej', 'realidad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en cómo se organiza la información contable según el tipo de actividad económica.',
+                    explanation: 'La contabilidad por actividades organiza el registro según la actividad o sector económico para reflejar con precisión su realidad operativa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Adaptación sectorial',
+                    title: 'Diferencias entre sectores',
+                    instruction: '¿Por qué no todas las empresas utilizan el mismo enfoque contable?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['sector', 'pose', 'estructur', 'operaci', 'requier', 'plan', 'cuent'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Considerá que cada sector tiene características propias.',
+                    explanation: 'Porque cada sector posee estructura y operaciones distintas que requieren un plan de cuentas adaptado.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Componentes contables básicos',
+                    title: 'Elementos estructurales',
+                    instruction: 'Selecciona los elementos que forman parte de la estructura contable general.',
+                    items:[
+                        { text: 'Activo', correct: true },
+                        { text: 'Pasivo', correct: true },
+                        { text: 'Clima', correct: false },
+                        { text: 'Patrimonio', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá los elementos que componen el balance general.',
+                    explanation: 'Activo, pasivo y patrimonio conforman la estructura contable básica de cualquier sector.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Centros de ingresos',
+                    title: 'Segmentación contable',
+                    instruction: 'Explica por qué es importante separar ingresos por centro de actividad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['separ', 'ingres', 'permit', 'mayor', 'control', 'analisis', 'rentabilidad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en la medición de resultados por área.',
+                    explanation: 'Separar ingresos permite mayor control y análisis de rentabilidad por actividad.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Clasificación contable',
+                    title: 'Identificación de cuentas',
+                    instruction: 'Completar la frase<br><br>El __________ representa los recursos de la empresa.<br>El __________ refleja obligaciones con terceros.',
+                    blanks: ['Activo', 'Pasivo'],
+                    tutor: 'Pensá en recursos y deudas.',
+                    explanation: 'El activo son recursos y el pasivo son obligaciones dentro de la estructura contable.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Indicadores de gestión',
+                    title: 'Utilidad de los indicadores',
+                    instruction: '¿Qué permiten evaluar los indicadores contables sectoriales?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['permit', 'analiz', 'desempeñ', 'sectorial', 'tom', 'decision', 'resultad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Relacioná indicadores con toma de decisiones.',
+                    explanation: 'Permiten analizar desempeño sectorial y tomar decisiones basadas en resultados.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Sectores económicos',
+                    title: 'Identificación sectorial',
+                    instruction: 'Selecciona actividades económicas que requieren planes de cuentas específicos.',
+                    items:[
+                        { text: 'Hotelero', correct: true },
+                        { text: 'Agroganadero', correct: true },
+                        { text: 'Industrial', correct: true },
+                        { text: 'Artístico informal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en sectores con regulación y estructura formal.',
+                    explanation: 'Los sectores formales como hotelero, agro e industrial requieren estructura contable específica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Marco regulatorio',
+                    title: 'Importancia normativa',
+                    instruction: 'Explica por qué el marco regulatorio influye en la contabilidad sectorial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['normativ', 'exig', 'registr', 'cumplimient', 'fiscal', 'especific', 'actividad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Relacioná leyes con registros contables.',
+                    explanation: 'La normativa exige registros y cumplimiento fiscal específicos según actividad.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Conceptos generales',
+                    title: 'Identificación correcta',
+                    instruction: 'Marca afirmaciones correctas sobre contabilidad por actividades',
+                    items:[
+                        { text: 'Cada sector económico puede requerir un plan de cuentas adaptado.', color: 'green' },
+                        { text: 'La contabilidad es igual en todos los sectores sin diferencias.', color: 'red' },
+                        { text: 'El marco regulatorio impacta en la forma de registrar operaciones.', color: 'green' },
+                        { text: 'Los indicadores no influyen en decisiones empresariales.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Observá cómo sector y normativa modifican la estructura contable.',
+                    explanation: 'La contabilidad se adapta a cada sector y normativa para garantizar control y cumplimiento.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Integración conceptual',
+                    title: 'Visión global',
+                    instruction: 'Resume en dos líneas la importancia de adaptar la contabilidad a la actividad económica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['adaptaci', 'sectorial', 'permit', 'gestion', 'contabl', 'eficient', 'alinead'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en gestión eficiente y control sectorial.',
+                    explanation: 'La adaptación sectorial permite una gestión contable eficiente y alineada a cada actividad económica.'
+                }
+            ],
+            analisis:[
+                {
+                    type: 'text',
+                    badge: 'Análisis sectorial',
+                    title: 'Evaluación comparativa',
+                    instruction: 'Analiza por qué una empresa industrial no puede utilizar el mismo plan de cuentas que un banco.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['estructur', 'operativ', 'tip', 'activ', 'distint', 'exig', 'plan'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Compará producción física con intermediación financiera.',
+                    explanation: 'Porque sus estructuras operativas y tipos de activos son distintos, lo que exige planes de cuentas diferenciados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control interno',
+                    title: 'Impacto en resultados',
+                    instruction: 'Explica cómo la falta de segmentación por actividad puede afectar la rentabilidad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['sin', 'segmentaci', 'identific', 'are', 'rentabl', 'deficitari', 'afectand'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en mezcla de resultados sin análisis por área.',
+                    explanation: 'Sin segmentación no se identifican áreas rentables o deficitarias afectando decisiones.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Riesgos contables',
+                    title: 'Identificación de errores',
+                    instruction: 'Selecciona situaciones que pueden generar distorsión contable.',
+                    items:[
+                        { text: 'No separar ingresos por actividad', correct: true },
+                        { text: 'Ignorar normativa fiscal', correct: true },
+                        { text: 'Aplicar control interno', correct: false },
+                        { text: 'Mezclar costos de sectores distintos', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en errores que afectan información confiable.',
+                    explanation: 'La distorsión surge por falta de segmentación y cumplimiento normativo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Indicadores sectoriales',
+                    title: 'Interpretación crítica',
+                    instruction: 'Explica por qué los indicadores deben interpretarse según el sector económico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['cad', 'sector', 'pose', 'metric', 'propi', 'requier', 'analisis'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'No todos los sectores miden lo mismo.',
+                    explanation: 'Cada sector posee métricas propias que requieren análisis contextual.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Evaluación normativa',
+                    title: 'Cumplimiento obligatorio',
+                    instruction: 'Completar la frase<br><br>El __________ garantiza que la empresa cumpla obligaciones fiscales.<br>La correcta __________ evita sanciones regulatorias.',
+                    blanks: ['marco regulatorio', 'registración'],
+                    tutor: 'Pensá en normas y registros formales.',
+                    explanation: 'El marco regulatorio y la registración adecuada aseguran cumplimiento y evitan sanciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Decisión empresarial',
+                    title: 'Impacto contable',
+                    instruction: 'Analiza cómo una mala clasificación contable puede afectar decisiones gerenciales.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['clasificaci', 'incorrect', 'gener', 'informaci', 'errone', 'impact', 'decision'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en datos incorrectos.',
+                    explanation: 'Una clasificación incorrecta genera información errónea que impacta decisiones estratégicas.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Gestión sectorial',
+                    title: 'Elementos de análisis',
+                    instruction: 'Selecciona factores clave para evaluar desempeño sectorial.',
+                    items:[
+                        { text: 'Indicadores específicos', correct: true },
+                        { text: 'Cumplimiento fiscal', correct: true },
+                        { text: 'Publicidad informal', correct: false },
+                        { text: 'Control interno', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Buscá elementos medibles y formales.',
+                    explanation: 'El desempeño sectorial se analiza mediante indicadores, cumplimiento y control interno.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Comparación estructural',
+                    title: 'Evaluación técnica',
+                    instruction: 'Explica por qué la contabilidad bancaria exige mayor regulación que otros sectores.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['sector', 'bancari', 'manej', 'fond', 'public', 'riesg', 'requier'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Considerá el riesgo financiero.',
+                    explanation: 'El sector bancario maneja fondos del público y alto riesgo, por eso requiere mayor supervisión.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Evaluación crítica',
+                    title: 'Identificación de afirmaciones correctas',
+                    instruction: 'Marca afirmaciones correctas sobre análisis contable sectorial',
+                    items:[
+                        { text: 'Cada sector requiere indicadores específicos.', color: 'green' },
+                        { text: 'La normativa no influye en registros contables.', color: 'red' },
+                        { text: 'La segmentación mejora el control financiero.', color: 'green' },
+                        { text: 'Todos los sectores tienen igual nivel de riesgo.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Observá cómo sector, riesgo y regulación se relacionan.',
+                    explanation: 'El análisis crítico considera sector, regulación e indicadores para decisiones acertadas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Integración analítica',
+                    title: 'Reflexión final',
+                    instruction: 'Describe en dos líneas la importancia del análisis crítico en la contabilidad por actividades.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['analisis', 'critic', 'permit', 'comprend', 'diferenci', 'mejor', 'decision'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Relacioná análisis con mejora de gestión.',
+                    explanation: 'El análisis crítico permite comprender diferencias sectoriales y mejorar la toma de decisiones empresariales.'
+                }
+            ],
+            escenarios:[
+                {
+                    type: 'text',
+                    badge: 'Registro sectorial',
+                    title: 'Situación bancaria',
+                    instruction: 'Un banco detecta atraso significativo en una cartera de créditos. ¿Qué análisis contable debe realizar antes de cerrar el mes?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['deb', 'clasific', 'carter', 'segun', 'riesg', 'constitu', 'provisi'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en clasificación de riesgo y previsión de incobrabilidad.',
+                    explanation: 'Debe clasificar la cartera según riesgo y constituir provisión por incobrabilidad para reflejar el riesgo real.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Conductas correctas',
+                    title: 'Control en hotelería',
+                    instruction: 'Marca afirmaciones correctas sobre control contable en un hotel',
+                    items:[
+                        { text: 'Los anticipos por reservas deben registrarse como pasivo hasta prestar el servicio.', color: 'green' },
+                        { text: 'Las habitaciones no vendidas pueden registrarse como activo recuperable.', color: 'red' },
+                        { text: 'Separar ingresos por centro de beneficio mejora el análisis de rentabilidad.', color: 'green' },
+                        { text: 'No es necesario conciliar tarjetas de crédito diariamente.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Observá la importancia del control diario y la correcta clasificación.',
+                    explanation: 'El registro correcto y la segmentación permiten control financiero preciso.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Producción industrial',
+                    title: 'Evaluación de costos',
+                    instruction: 'Una industria no distingue entre productos en proceso y productos terminados. ¿Qué problema contable puede generarse?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['pued', 'distorsion', 'cost', 'real', 'valuaci', 'inventari', 'afectand'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en valuación incorrecta.',
+                    explanation: 'Puede distorsionar el costo real y la valuación del inventario afectando resultados.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Sector agroganadero',
+                    title: 'Identificación de registros',
+                    instruction: 'Selecciona registros correctos en una actividad agrícola.',
+                    items:[
+                        { text: 'Valuar activos biológicos', correct: true },
+                        { text: 'Registrar cultivos en proceso', correct: true },
+                        { text: 'Eliminar control de inventarios', correct: false },
+                        { text: 'Reconocer ventas de granos', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en producción y comercialización agrícola.',
+                    explanation: 'La actividad agro requiere registro de activos biológicos y control de producción.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Servicios profesionales',
+                    title: 'Ingresos diferidos',
+                    instruction: 'Una consultora cobra por adelantado un proyecto de tres meses. ¿Cómo debe analizarse el reconocimiento del ingreso?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['deb', 'registrars', 'ingres', 'diferid', 'reconocers', 'segun', 'avanc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Considerá ejecución parcial del servicio.',
+                    explanation: 'Debe registrarse como ingreso diferido y reconocerse según el avance del servicio.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Cooperativa',
+                    title: 'Excedente anual',
+                    instruction: 'Marca afirmaciones correctas sobre distribución de excedente en cooperativas',
+                    items:[
+                        { text: 'El excedente puede destinarse a reservas obligatorias.', color: 'green' },
+                        { text: 'El excedente se distribuye como dividendo empresarial común.', color: 'red' },
+                        { text: 'Puede asignarse parte al fondo de educación cooperativa.', color: 'green' },
+                        { text: 'Los retornos patronales son gastos operativos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá la diferencia entre utilidad y excedente cooperativo.',
+                    explanation: 'El excedente cooperativo se distribuye según estatutos y normativa específica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Marco regulatorio',
+                    title: 'Cumplimiento sectorial',
+                    instruction: 'Una empresa ignora obligaciones fiscales sectoriales. ¿Qué consecuencias contables y legales puede enfrentar?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['pued', 'enfrent', 'sancion', 'ajust', 'fiscal', 'distorsi', 'estad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en multas y ajustes fiscales.',
+                    explanation: 'Puede enfrentar sanciones, ajustes fiscales y distorsión en estados financieros.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Indicadores sectoriales',
+                    title: 'Evaluación de desempeño',
+                    instruction: 'Selecciona indicadores utilizados en distintos sectores.',
+                    items:[
+                        { text: 'RevPAR', correct: true },
+                        { text: 'Rendimiento por hectárea', correct: true },
+                        { text: 'Solvencia bancaria', correct: true },
+                        { text: 'Clima organizacional informal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Identificá indicadores medibles financieros o productivos.',
+                    explanation: 'Cada sector posee indicadores propios que permiten evaluar desempeño específico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Clasificación contable',
+                    title: 'Error crítico',
+                    instruction: 'Una empresa registra un pasivo como ingreso. ¿Qué efecto produce en los estados financieros?',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['gener', 'sobrevaluaci', 'ingres', 'distorsion', 'situaci', 'financier', 'real'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en sobrevaluación del resultado.',
+                    explanation: 'Genera sobrevaluación de ingresos y distorsiona la situación financiera real.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Evaluación integral',
+                    title: 'Decisiones sectoriales',
+                    instruction: 'Marca afirmaciones correctas sobre decisiones contables sectoriales',
+                    items:[
+                        { text: 'Cada sector requiere análisis contextual para decisiones contables.', color: 'green' },
+                        { text: 'La contabilidad es uniforme sin importar la actividad económica.', color: 'red' },
+                        { text: 'La correcta clasificación impacta en la rentabilidad.', color: 'green' },
+                        { text: 'Los indicadores no influyen en decisiones estratégicas.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Analizá cómo sector y decisión se relacionan.',
+                    explanation: 'Las decisiones contables deben adaptarse al sector para garantizar información confiable.'
+                }
+            ],
+            practica:[
+                {
+                    type: 'checklist',
+                    badge: 'Clasificación contable',
+                    title: 'Identificación de cuentas',
+                    instruction: 'Selecciona las cuentas que corresponden al activo.',
+                    items:[
+                        { text: 'Caja', correct: true },
+                        { text: 'Proveedores', correct: false },
+                        { text: 'Inventarios', correct: true },
+                        { text: 'Capital social', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en recursos controlados por la empresa.',
+                    explanation: 'El activo incluye recursos como caja e inventarios.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Registro contable',
+                    title: 'Anticipo de cliente',
+                    instruction: 'Explica cómo se registra un anticipo recibido por servicios futuros.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['registr', 'com', 'pasiv', 'hast', 'servici', 'prest', 'reconozc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Recordá que aún no se prestó el servicio.',
+                    explanation: 'Se registra como pasivo hasta que el servicio se preste y se reconozca ingreso.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Costos industriales',
+                    title: 'Componentes del costo',
+                    instruction: 'Completar la frase<br><br>El costo de producción incluye __________, mano de obra directa y costos indirectos.<br>Los productos en proceso forman parte del __________. ',
+                    blanks: ['materia prima', 'inventario'],
+                    tutor: 'Pensá en estructura de costos industriales.',
+                    explanation: 'El costo integra materia prima y el inventario incluye productos en proceso.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Evaluación normativa',
+                    title: 'Cumplimiento fiscal',
+                    instruction: 'Marca afirmaciones correctas sobre obligaciones fiscales',
+                    items:[
+                        { text: 'El IRE grava la renta neta imponible.', color: 'green' },
+                        { text: 'El IVA no aplica en ningún sector económico.', color: 'red' },
+                        { text: 'El incumplimiento puede generar sanciones.', color: 'green' },
+                        { text: 'La registración no influye en fiscalización.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá la importancia del cumplimiento fiscal.',
+                    explanation: 'El cumplimiento tributario es obligatorio y afecta resultados y legalidad.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Indicadores sectoriales',
+                    title: 'Interpretación práctica',
+                    instruction: 'Describe por qué un indicador mal interpretado puede afectar decisiones.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['mal', 'interpretaci', 'distorsion', 'analisis', 'pued', 'llev', 'decision'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en lectura incorrecta de datos.',
+                    explanation: 'Una mala interpretación distorsiona el análisis y puede llevar a decisiones equivocadas.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Sectores regulados',
+                    title: 'Identificación normativa',
+                    instruction: 'Selecciona sectores con regulación específica.',
+                    items:[
+                        { text: 'Bancario', correct: true },
+                        { text: 'Cooperativo', correct: true },
+                        { text: 'Industrial', correct: true },
+                        { text: 'Actividad informal', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en sectores con control estatal formal.',
+                    explanation: 'Estos sectores poseen normativa y supervisión específica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control interno',
+                    title: 'Importancia práctica',
+                    instruction: 'Explica la función del control interno en la contabilidad sectorial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['control', 'intern', 'previen', 'error', 'garantiz', 'confiabilidad', 'informaci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Relacioná control con prevención de errores.',
+                    explanation: 'El control interno previene errores y garantiza confiabilidad de la información.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Clasificación correcta',
+                    title: 'Evaluación práctica',
+                    instruction: 'Marca afirmaciones correctas',
+                    items:[
+                        { text: 'El pasivo representa obligaciones con terceros.', color: 'green' },
+                        { text: 'El patrimonio representa deudas externas.', color: 'red' },
+                        { text: 'La segmentación mejora análisis sectorial.', color: 'green' },
+                        { text: 'El activo no incluye inventarios.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Revisá conceptos básicos de estructura contable.',
+                    explanation: 'La correcta clasificación es base para información confiable.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Integración sectorial',
+                    title: 'Aplicación global',
+                    instruction: 'Explica en dos líneas cómo la contabilidad por actividades mejora la gestión empresarial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['permit', 'adapt', 'registr', 'sector', 'mejor', 'analisis', 'gestion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en adaptación y control.',
+                    explanation: 'Permite adaptar registros al sector y mejorar análisis para una gestión eficiente.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Evaluación final',
+                    title: 'Consolidación conceptual',
+                    instruction: 'Selecciona elementos clave de la contabilidad por actividades.',
+                    items:[
+                        { text: 'Adaptación sectorial', correct: true },
+                        { text: 'Cumplimiento normativo', correct: true },
+                        { text: 'Clasificación contable', correct: true },
+                        { text: 'Registro aleatorio sin criterio', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en principios formales y estructurados.',
+                    explanation: 'La contabilidad por actividades se basa en adaptación sectorial, cumplimiento y correcta clasificación.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    const ans = normalizar(inp.dataset.ans.trim());
+                    if (v.length > 0 && (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))))) {
+                        hits++;
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
